@@ -1,10 +1,10 @@
 // Main server entry point for the Weather Forecasting App
 // Initializes Express server, middleware, and routes
 
-const express = require('express');
-const cors = require('cors');
-const dotenv = require('dotenv');
-const weatherRoutes = require('./routes/weatherRoutes.js');
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import weatherRoutes from './routes/weatherRoutes.js';
 
 // Load environment variables
 dotenv.config();
@@ -33,4 +33,4 @@ app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
 
-module.exports = app;
+export default app;

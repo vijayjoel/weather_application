@@ -1,9 +1,9 @@
 // Weather controller
 // Handles request logic for weather endpoints and calls the weather service
 
-const { getCurrentWeather: getWeatherFromService, getForecast: getForecastFromService } = require('../services/weatherService.js');
+import { getCurrentWeather as getWeatherFromService, getForecast as getForecastFromService } from '../services/weatherService.js';
 
-const getCurrentWeather = async (req, res) => {
+export const getCurrentWeather = async (req, res) => {
   try {
     const { lat, lon, city } = req.query;
     
@@ -19,7 +19,7 @@ const getCurrentWeather = async (req, res) => {
   }
 };
 
-const getForecast = async (req, res) => {
+export const getForecast = async (req, res) => {
   try {
     const { lat, lon } = req.query;
     
@@ -34,5 +34,3 @@ const getForecast = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-
-module.exports = { getCurrentWeather, getForecast };
