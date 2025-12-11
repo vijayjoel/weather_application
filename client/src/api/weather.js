@@ -1,5 +1,8 @@
 // client/src/api/weather.js
-const BASE_URL = "http://localhost:5000/api/weather";
+const BASE_URL = import.meta.env.MODE === "production"
+  ? "/api/weather"
+  : "http://localhost:5000/api/weather";
+
 
 function buildQuery(params = {}) {
   const qs = new URLSearchParams();
