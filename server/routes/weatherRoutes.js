@@ -1,8 +1,8 @@
 // Weather API routes
 // Handles endpoints for fetching weather data
 
-import express from 'express';
-import { getCurrentWeather, getForecast } from '../controllers/weatherController.js';
+const express = require('express');
+const { getCurrentWeather, getForecast } = require('../controllers/weatherController.js');
 
 const router = express.Router();
 
@@ -12,4 +12,4 @@ router.get('/current', getCurrentWeather);
 // Get weather forecast
 router.get('/forecast', getForecast);
 
-export default router;
+module.exports = router;

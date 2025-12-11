@@ -1,13 +1,13 @@
 // Weather service
 // Handles API calls to external weather services
 
-import axios from 'axios';
+const axios = require('axios');
 
 const OPENWEATHER_API_KEY = process.env.WEATHER_API_KEY;
 const OPENWEATHER_URL = 'https://api.openweathermap.org/data/2.5';
 const OPEN_METEO_URL = 'https://api.open-meteo.com/v1';
 
-export const getCurrentWeather = async (lat, lon, city) => {
+const getCurrentWeather = async (lat, lon, city) => {
   try {
     // Try OpenWeatherMap first if API key is available
     if (OPENWEATHER_API_KEY && OPENWEATHER_API_KEY !== 'YOUR_OPENWEATHERMAP_KEY') {
@@ -70,7 +70,7 @@ export const getCurrentWeather = async (lat, lon, city) => {
   }
 };
 
-export const getForecast = async (lat, lon) => {
+const getForecast = async (lat, lon) => {
   try {
     // Try OpenWeatherMap first if API key is available
     if (OPENWEATHER_API_KEY && OPENWEATHER_API_KEY !== 'YOUR_OPENWEATHERMAP_KEY') {
@@ -185,3 +185,5 @@ function getWeatherIcon(code) {
   if (code <= 86) return '13d';
   return '11d';
 }
+
+module.exports = { getCurrentWeather, getForecast };
